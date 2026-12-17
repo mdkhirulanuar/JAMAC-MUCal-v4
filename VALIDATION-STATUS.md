@@ -88,5 +88,6 @@ Any change affecting formulas, constants, Student-t lookup, rounding, CMC logic,
 
 > MU Validate Pro v4.3 independently recalculates measurement uncertainty from entered source data. Calculation-engine Steps 1–15 have been verified against the defined current mathematical model using independent known-answer and boundary tests, with no calculation-sequence defect identified. The software result is calculated independently of the Excel comparison value. Full controlled verification remains conditional on formal approval/documentation of the degrees-of-freedom treatment for the calibration-certificate uncertainty contribution (ν2), currently implemented as the legacy operational value 60.
 
-Owner & Developer: Mohd Khirul Anuar Bin Saadon
-Copyright © 2026 Mohd Khirul Anuar Bin Saadon. All Rights Reserved.
+Owner: JAMAC Metering Sdn. Bhd.
+Application Developer: Mohd Khirul Anuar
+Copyright © 2026 JAMAC Metering Sdn. Bhd. All Rights Reserved.

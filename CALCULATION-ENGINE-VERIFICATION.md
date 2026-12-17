@@ -108,4 +108,5 @@ For each validation case retain, where applicable: mean error, corrected mean, s
 
 Independent known-answer and boundary testing has been completed against the defined current model without identifying a calculation-sequence defect. The remaining material method-control issue is the technical/controlled basis for `ν2 = 60`. Until that rule is formally established, v4.2 may reproduce and independently check the current operational model, but the fixed `ν2=60` assumption shall not be represented as a universal metrology or ISO/IEC 17025 requirement.
 
-Owner & Developer: Mohd Khirul Anuar Bin Saadon
+Owner: JAMAC Metering Sdn. Bhd.
+Application Developer: Mohd Khirul Anuar
