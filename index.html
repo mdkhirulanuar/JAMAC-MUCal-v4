@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MU Validate Pro v4.4 - Energy Meter Calibration</title>
+  <title>MU Validate Pro v4.5 - Energy Meter Calibration</title>
   <meta name="description" content="Independent measurement uncertainty verification and validation software for internal checking of JAMAC Metering MU calculations, with full manual calculation trail.">
   <meta name="author" content="Mohd Khirul Anuar">
   <meta name="owner" content="JAMAC Metering Sdn. Bhd.">
@@ -22,14 +22,14 @@
       <h1>MU Validate Pro</h1>
       <p>Independent Measurement Uncertainty Verification &amp; Validation Tool</p>
       <div class="loader"><span></span></div>
-      <small>Internal Verification &amp; Validation of JAMAC Metering MU Calculations · v4.4</small>
+      <small>Internal Verification &amp; Validation of JAMAC Metering MU Calculations · v4.5</small>
       <small>Owner: JAMAC Metering Sdn. Bhd. · Application Developer: Mohd Khirul Anuar</small>
     </div>
   </div>
 
   <div class="app-container" id="app-container" hidden>
     <header class="top-bar">
-      <div class="brand"><span class="logo">⚡</span><strong>MU Validate Pro</strong><span class="badge">v4.4</span></div>
+      <div class="brand"><span class="logo">⚡</span><strong>MU Validate Pro</strong><span class="badge">v4.5</span></div>
       <div class="actions">
         <button id="btn-save" title="Save project in browser">💾</button>
         <button id="btn-load" title="Load project from browser">📂</button>
@@ -37,11 +37,22 @@
       </div>
     </header>
 
-    <nav class="excel-mode-nav" aria-label="Calculation mode" style="max-width:1200px;margin:16px auto 0;padding:0 16px"><a href="excel-validation.html" style="display:block;text-decoration:none;color:#fff;background:#087f85;border-radius:10px;padding:15px 18px;font-weight:700;line-height:1.5">Excel Validation — Upload JM-LR-033 workbooks automatically <span style="display:block;font-size:13px;font-weight:400">Batch verification · formula checks · manual calculation trail · validation reports →</span></a><p style="margin:10px 0;font-size:13px">Manual Calculation — existing v4.3 calculation engine</p></nav>
+    <nav class="excel-mode-nav" aria-label="Excel upload and calculation mode" style="max-width:1200px;margin:16px auto 0;padding:0 16px">
+      <section class="card" style="margin:0">
+        <h3>Upload Excel — Auto-fill calculator</h3>
+        <p class="note">Select JM-LR-033 .xlsx files. The first test point loads automatically. Switch workbook or parameter without re-entering data.</p>
+        <input id="main-excel-files" type="file" accept=".xlsx" multiple hidden>
+        <button id="main-excel-upload" type="button" class="btn primary full">Upload Excel Files (.xlsx)</button>
+        <div class="grid" style="margin-top:12px"><div class="form-group"><label for="main-excel-workbook">Workbook</label><select id="main-excel-workbook" disabled></select></div><div class="form-group"><label for="main-excel-point">Test point</label><select id="main-excel-point" disabled></select></div></div>
+        <p id="main-excel-status" class="note" role="status" aria-live="polite" style="overflow-wrap:anywhere">No workbook selected. Manual entry remains available below.</p>
+        <button id="main-excel-back" type="button" class="btn secondary" hidden>Return to manual entry</button>
+        <p><a href="excel-validation.html" style="color:inherit;text-decoration:underline">Open full batch validation report →</a></p>
+      </section>
+    </nav>
     <main id="main-content" class="main-content"></main>
 
     <footer>
-      MU Validate Pro v4.4 · Independent Measurement Uncertainty Verification &amp; Validation Tool<br>
+      MU Validate Pro v4.5 · Independent Measurement Uncertainty Verification &amp; Validation Tool<br>
       For internal verification and validation of JAMAC Metering MU calculations<br>
       Owner: JAMAC Metering Sdn. Bhd. · Application Developer: Mohd Khirul Anuar · © 2026 JAMAC Metering Sdn. Bhd. All Rights Reserved.
     </footer>
@@ -67,5 +78,7 @@
 
   <script src="script.js"></script>
   <script src="enhancements.js"></script>
+  <script src="excel-core.js"></script>
+  <script src="excel-import.js"></script>
 </body>
 </html>
