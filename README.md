@@ -12,13 +12,14 @@ The application uses entered source data to independently recalculate the MU cal
 
 The software calculation is independent of the Excel calculation results. Excel results are reference/comparison values only and do not drive the software calculation engine.
 
-## Owner & Developer
+## Ownership & Application Developer
 
-**Mohd Khirul Anuar Bin Saadon**
+**Owner:** JAMAC Metering Sdn. Bhd.  
+**Application Developer:** Mohd Khirul Anuar
 
-Copyright © 2026 Mohd Khirul Anuar Bin Saadon. All Rights Reserved.
+Copyright © 2026 JAMAC Metering Sdn. Bhd. All Rights Reserved.
 
-Internal use by JAMAC Metering does not transfer ownership of the software.
+The software is identified as proprietary to JAMAC Metering Sdn. Bhd. and developed by Mohd Khirul Anuar for authorized laboratory use.
 
 ## Calculation model
 
