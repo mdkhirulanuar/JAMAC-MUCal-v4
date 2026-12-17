@@ -21,3 +21,5 @@ jobs:
         run: node --check script.js
       - name: Run calculation regression tests
         run: node tests/calculation.test.js
+      - name: Run Excel validation module regression tests
+        run: node tests/excel-validation.test.js

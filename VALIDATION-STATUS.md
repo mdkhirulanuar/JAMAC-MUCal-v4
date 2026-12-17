@@ -1,5 +1,9 @@
 # MU Validate Pro v4.3 — Validation Status and Release Criteria
 
+## Release addendum — 17 December 2026 (v4.4)
+
+The Product Owner confirmed that the laboratory has authorized the nominal certificate contribution degrees of freedom of 60. The software retains this convention unchanged. The underlying technical authorization record was not inspected in this update; retain its controlled reference for formal release evidence. The original v4.3 validation assessment below is historical and its open item describes the evidence available at that assessment. The v4.4 Excel module is separately described in EXCEL-VALIDATION.md; its PASS result is calculation/formula agreement, not independent authorization for use.
+
 ## 1. Validation objective
 
 MU Validate Pro v4.3 is intended to independently recalculate measurement uncertainty from entered source data and to verify/validate the corresponding JAMAC Metering Excel-based MU calculation. Excel-calculated intermediate or final values shall not drive the software calculation engine.
