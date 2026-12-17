@@ -1,4 +1,4 @@
-# ⚡ MU Validate Pro v4.3
+# ⚡ MU Validate Pro v4.4
 
 **Independent Measurement Uncertainty Verification & Validation Tool for Energy Meter Calibration**
 
@@ -6,7 +6,7 @@ Manual calculation trail · Reference-standard correction · Historical drift ·
 
 ## Purpose
 
-MU Validate Pro v4.3 is independently developed software intended for **internal verification and validation of JAMAC Metering measurement uncertainty (MU) calculations**.
+MU Validate Pro v4.4 is independently developed software intended for **internal verification and validation of JAMAC Metering measurement uncertainty (MU) calculations**.
 
 The application uses entered source data to independently recalculate the MU calculation sequence. Its purpose is to provide a second calculation path for checking the correctness of the applicable JAMAC Metering MU calculation worksheet, including intermediate and final results.
 
@@ -21,7 +21,14 @@ Copyright © 2026 JAMAC Metering Sdn. Bhd. All Rights Reserved.
 
 The software is identified as proprietary to JAMAC Metering Sdn. Bhd. and developed by Mohd Khirul Anuar for authorized laboratory use.
 
-## Calculation model
+## Calculation modes
+
+- [Automatic Excel Validation](excel-validation.html) — JM-LR-033 internal working-standard calibration profile; choose up to 20 completed XLSX workbooks (20 MB each) to independently verify populated points, mapped formulas, cached values and Student-t lookup. No CMC floor in this internal profile. Export CSV, full JSON evidence and print/PDF.
+- [Manual Calculation](index.html) — unchanged v4.3 calculation engine, including its existing CMC reporting check and local project storage.
+
+See [EXCEL-VALIDATION.md](EXCEL-VALIDATION.md) for acceptance criteria and limitations.
+
+## Calculation model (manual v4.3 engine)
 
 ### Deterministic correction
 
@@ -75,7 +82,7 @@ The use of `ν2 = 60` is treated as a laboratory-controlled calculation conventi
 
 ## Technology
 
-Pure HTML5, CSS3 and JavaScript. No framework or server is required. Browser LocalStorage is used for local project storage, with portable JSON save/load support.
+Pure HTML5, CSS3 and JavaScript. No framework or server is required. Browser LocalStorage is used for manual project storage, with portable JSON save/load support. The Excel validation module processes workbooks in browser memory, does not upload files to a server and uses no external scripts. Use a current browser with DecompressionStream support and HTTPS for file fingerprints.
 
 ## License
 
