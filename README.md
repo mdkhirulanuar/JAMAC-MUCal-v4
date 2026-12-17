@@ -1,4 +1,4 @@
-# ⚡ MU Validate Pro v4.4
+# ⚡ MU Validate Pro v4.5
 
 **Independent Measurement Uncertainty Verification & Validation Tool for Energy Meter Calibration**
 
@@ -6,7 +6,7 @@ Manual calculation trail · Reference-standard correction · Historical drift ·
 
 ## Purpose
 
-MU Validate Pro v4.4 is independently developed software intended for **internal verification and validation of JAMAC Metering measurement uncertainty (MU) calculations**.
+MU Validate Pro v4.5 is independently developed software intended for **internal verification and validation of JAMAC Metering measurement uncertainty (MU) calculations**.
 
 The application uses entered source data to independently recalculate the MU calculation sequence. Its purpose is to provide a second calculation path for checking the correctness of the applicable JAMAC Metering MU calculation worksheet, including intermediate and final results.
 
@@ -20,6 +20,10 @@ The software calculation is independent of the Excel calculation results. Excel 
 Copyright © 2026 JAMAC Metering Sdn. Bhd. All Rights Reserved.
 
 The software is identified as proprietary to JAMAC Metering Sdn. Bhd. and developed by Mohd Khirul Anuar for authorized laboratory use.
+
+## Main calculator upload (v4.5)
+
+Select up to 20 JM-LR-033 XLSX files directly on the homepage. The first populated test point automatically fills the existing calculator; use workbook and test-point selectors to switch. The import uses the same v4.4 batch verification engine and shows source filename, sheet, column and verification status. Imported source fields are read-only. Unavailable metadata remain blank, rated ranges are preserved, and the internal profile explicitly excludes the CMC floor; the existing manual mode retains CMC. Returning to manual entry restores the separate manual draft. Re-upload source files to verify formulas after loading a saved JSON snapshot. PASS is not authorization for operational use. No real laboratory datasets are stored in the repository.
 
 ## Calculation modes
 

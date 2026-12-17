@@ -23,3 +23,5 @@ jobs:
         run: node tests/calculation.test.js
       - name: Run Excel validation module regression tests
         run: node tests/excel-validation.test.js
+      - name: Test main calculator Excel auto-fill
+        run: node tests/excel-import.test.js

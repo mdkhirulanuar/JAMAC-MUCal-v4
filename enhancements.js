@@ -3,9 +3,9 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const fixed=(v,d)=>Number(v).toFixed(d);
-  function getState(){try{return JSON.parse(localStorage.getItem('mu-state-v4')||'{}');}catch(_){return{};}}
+  function getState(){if(window.JamacMain)return window.JamacMain.getState();try{return JSON.parse(localStorage.getItem('mu-state-v4')||'{}');}catch(_){return{};}}
   function exportProject(){
-    const s=getState();if(!confirmTraceability('export the project'))return;const payload={format:'MU Validate Pro Project',version:'4.2',owner:'JAMAC Metering Sdn. Bhd.',developer:'Mohd Khirul Anuar',purpose:'Internal verification and validation of JAMAC Metering MU calculations',savedAt:new Date().toISOString(),data:s};
+    const s=getState();if(!confirmTraceability('export the project'))return;const payload={format:'MU Validate Pro Project',version:'4.5',owner:'JAMAC Metering Sdn. Bhd.',developer:'Mohd Khirul Anuar',purpose:'Internal verification and validation of JAMAC Metering MU calculations',savedAt:new Date().toISOString(),data:s};
     const text=JSON.stringify(payload,null,2), blob=new Blob([text],{type:'application/json'}), a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download=((s.jobRef||s.projectName||'MU-Calculation').replace(/[^a-z0-9._-]+/gi,'_'))+'_MU.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -13,7 +13,7 @@
   function validateImportedState(s){
     if(!s||typeof s!=='object'||Array.isArray(s))return false;
     if(!Array.isArray(s.readings)||s.readings.length<2||s.readings.some(v=>!Number.isFinite(v)))return false;
-    const positive=['cmc','muCert','kCert'],nonNegative=['resolution','historicalDrift','tempCoeff','deltaTemp'];
+    const positive=s.profile==='jm-lr-033'?['muCert','kCert']:['cmc','muCert','kCert'],nonNegative=['resolution','historicalDrift','tempCoeff','deltaTemp'];
     if(positive.some(k=>!Number.isFinite(s[k])||!(s[k]>0)))return false;
     if(nonNegative.some(k=>!Number.isFinite(s[k])||s[k]<0))return false;
     if(!Number.isFinite(s.refStdError))return false;
@@ -23,9 +23,9 @@
     return true;
   }
   function importProject(file){
-    const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result),s=x.data||x;if(!validateImportedState(s))throw 0;if(s.coverageMode===undefined)s.coverageMode='auto';if(s.fixedK===undefined)s.fixedK=2;localStorage.setItem('mu-state-v4',JSON.stringify(s));window.location.reload();}catch(_){alert('Unable to load this MU project file: invalid or incomplete calculation data.');}};r.readAsText(file);
+    const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result),s=x.data||x;if(!validateImportedState(s))throw 0;if(s.coverageMode===undefined)s.coverageMode='auto';if(s.fixedK===undefined)s.fixedK=2;if(window.JamacMain)window.JamacMain.loadSnapshot(s);else{localStorage.setItem('mu-state-v4',JSON.stringify(s));window.location.reload();}}catch(_){alert('Unable to load this MU project file: invalid or incomplete calculation data.');}};r.readAsText(file);
   }
-  function traceabilityIncomplete(s){const text=['jobRef','customer','meterMfr','meterModel','meterSN','refStdDesc','refStdSN','refStdTrace'];return text.some(k=>!String(s[k]??'').trim())||!Number.isFinite(s.ratedCurrent)||!Number.isFinite(s.ratedVoltage)||!Number.isFinite(s.meterClass)||!String(s.meterType??'').trim()||!String(s.energyType??'').trim()||!String(s.testPhase??'').trim()||!String(s.testPF??'').trim()||!Number.isFinite(s.testVoltage)||!Number.isFinite(s.testCurrent);}
+  function traceabilityIncomplete(s){const text=['jobRef','customer','meterMfr','meterModel','meterSN','refStdDesc','refStdSN','refStdTrace'];return text.some(k=>!String(s[k]??'').trim())||(s.profile==='jm-lr-033'?(!String(s.ratedCurrent??'').trim()||!String(s.ratedVoltage??'').trim()):(!Number.isFinite(s.ratedCurrent)||!Number.isFinite(s.ratedVoltage)))||!Number.isFinite(s.meterClass)||!String(s.meterType??'').trim()||!String(s.energyType??'').trim()||!String(s.testPhase??'').trim()||!String(s.testPF??'').trim()||!Number.isFinite(s.testVoltage)||!Number.isFinite(s.testCurrent);}
   function confirmTraceability(action){return !traceabilityIncomplete(getState())||confirm('Traceability information is incomplete. Continue to '+action+' anyway?');}
   function printManual(){if(!$('results-card')||$('results-card').hidden){alert('Please calculate first.');return;}if(!confirmTraceability('print the report'))return;document.body.classList.add('print-manual-only');window.print();}
   function firstNumber(el,d){if(!el)return;const m=el.textContent.match(/[-+]?\d*\.?\d+(?:e[-+]?\d+)?/i);if(!m)return;const v=Number(m[0]);if(Number.isFinite(v))el.textContent=el.textContent.replace(m[0],fixed(v,d));}
@@ -45,7 +45,7 @@
     const pick=document.createElement('input');pick.type='file';pick.accept='.json';pick.hidden=true;pick.onchange=()=>{if(pick.files[0])importProject(pick.files[0]);};load.onclick=()=>pick.click();
     const print=document.createElement('button');print.textContent='🖨️';print.title='Print manual calculation only';print.onclick=printManual;
     actions.append(save,load,print,pick);
-    const calc=$('btn-calculate');if(calc)calc.addEventListener('click',()=>setTimeout(decimals,0));
+    document.addEventListener('click',e=>{if(e.target.closest('#btn-calculate'))setTimeout(decimals,0);});
   }
   window.addEventListener('afterprint',()=>document.body.classList.remove('print-manual-only'));
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
