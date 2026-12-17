@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const h=fs.readFileSync('excel-validation.html','utf8'),js=h.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(js);
-const cut=js.indexOf('let results=[], summaries=[];');
+const cut=js.indexOf('let results=[], summaries=[]');
 assert(cut>0);
 const box={};vm.runInNewContext(js.slice(0,cut)+'\nthis.api={compute,expectedFormulas,resolveShared,shiftFormula,T};',box);
 const {compute,expectedFormulas,resolveShared,shiftFormula,T}=box.api;
